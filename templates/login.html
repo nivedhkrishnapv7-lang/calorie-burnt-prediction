@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Calorie Burn Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <h1 style="text-align: center; color: var(--primary); margin-bottom: 30px; font-size: 2.5em; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Calorie Burnt Prediction</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}" style="background: {% if category == 'error' %}#dc3545{% else %}#28a745{% endif %}; color: white; padding: 15px; margin: 20px 0; border-radius: 8px; text-align: center; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <section class="prediction-card">
+            <div class="card-header">
+                <div>
+                    <p class="card-title">Login</p>
+                    <p class="card-subtitle">Sign in to your account</p>
+                </div>
+            </div>
+
+            <form id="login-form" class="form-grid" method="POST" novalidate>
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="hero-button">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Don't have an account? <a href="/register" style="color: var(--primary);">Register here</a>
+            </p>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='scripit.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Burn Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <nav style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+            <a href="/logout" style="color: var(--primary); text-decoration: none;">Logout</a>
+        </nav>
+        <section class="hero-section">
+            <div class="hero-content">
+                <p class="eyebrow">AI-POWERED BIOMETRIC ANALYSIS</p>
+                <h1>Predict Your <span>Calorie Burn</span></h1>
+                <p class="hero-copy">Advanced machine learning analyzes your biometric data in real-time. Get accurate calorie predictions based on age, weight, heart rate, and exercise duration.</p>
+                <a href="#prediction-card" class="hero-button">Start Prediction</a>
+            </div>
+        </section>
+
+        <section id="prediction-card" class="prediction-card">
+            <div class="card-header">
+                <div>
+                    <p class="card-title">Calorie Burn Calculator</p>
+                    <p class="card-subtitle">Enter your workout details to get a fast estimate.</p>
+                </div>
+                <span class="status-pill">Live Prediction</span>
+            </div>
+
+            <form id="prediction-form" class="form-grid" novalidate>
+                <div class="input-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" placeholder="25" required>
+                </div>
+                <div class="input-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" step="0.1" id="height" placeholder="175" required>
+                </div>
+                <div class="input-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" step="0.1" id="weight" placeholder="70" required>
+                </div>
+                <div class="input-group">
+                    <label for="duration">Duration (min)</label>
+                    <input type="number" step="0.1" id="duration" placeholder="30" required>
+                </div>
+                <div class="input-group">
+                    <label for="heart_rate">Heart Rate</label>
+                    <input type="number" id="heart_rate" placeholder="120" required>
+                </div>
+                <div class="input-group full-width">
+                    <label for="body_temp">Body Temperature (°C)</label>
+                    <input type="number" step="0.1" id="body_temp" placeholder="38.5" required>
+                </div>
+
+                <div class="action-row full-width">
+                    <button type="submit" class="predict-btn">Estimate Calories Burnt</button>
+                </div>
+            </form>
+
+            <div id="result" class="result-box hidden">
+                <p class="result-label">Estimated Calories Burnt</p>
+                <p class="result-value"><span id="calorie-value">0</span> kcal</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='scripit.js') }}"></script>
+</body>
+</html>
